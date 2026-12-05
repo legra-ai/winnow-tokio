@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/grapharch.yml"
 SHARED = "EKGF/grapharch/.github/workflows/publish-repository-pages.yml"
 REFERENCE = re.compile(
-    r"^    uses: " + re.escape(SHARED) + r"@[0-9a-f]{40}(?:[ \t]+#[^\n]*)?[ \t]*$",
+    r"^    uses: " + re.escape(SHARED) + r"@main(?:[ \t]+#[^\n]*)?[ \t]*$",
     re.MULTILINE,
 )
 
@@ -35,12 +35,12 @@ class GraphArchPublicationTest(unittest.TestCase):
         self.assertNotIn("actions/upload-pages-artifact@", self.workflow)
         self.assertNotIn("actions/upload-artifact@", self.workflow)
 
-    def test_immutable_pin_accepts_future_version_comments(self):
-        future_pin = "    uses: " + SHARED + "@" + "f" * 40
-        self.assertRegex(future_pin + " # v999.0.0", REFERENCE)
-        self.assertRegex(future_pin + "\t# v999.0.0", REFERENCE)
-        self.assertNotRegex("    uses: " + SHARED + "@main # v999.0.0", REFERENCE)
-        self.assertNotRegex(future_pin + "f # v999.0.0", REFERENCE)
+    def test_only_the_latest_shared_publisher_is_accepted(self):
+        self.assertRegex("    uses: " + SHARED + "@main", REFERENCE)
+        for reference in ("f" * 40, "v0", "v0.2.52"):
+            self.assertNotRegex("    uses: " + SHARED + "@" + reference, REFERENCE)
+        self.assertIn("  schedule:", self.workflow)
+        self.assertIn("  workflow_dispatch:", self.workflow)
 
     def test_global_and_contract_permissions_are_read_only(self):
         prefix = self.workflow.split("\njobs:", 1)[0]
