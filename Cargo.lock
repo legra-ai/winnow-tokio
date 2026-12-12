@@ -167,9 +167,9 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "rhusky"
-version = "2.0.14"
+version = "2.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3cd365481ebb0c916ee1beafb2bb873fb3c6963b34850cab45f6f76cfc2b2164"
+checksum = "b791827ec4adc2bcc43c2a45bdbaa5a8bc1319806f1c7f52ea89810c46d9cf21"
 dependencies = [
  "async-fs-io",
  "tokio",
