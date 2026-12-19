@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "async-fs-io"
-version = "0.2.20"
+version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35531ed670a1bdee0668fb216a872565840e76ddc834d6caf5ba425119ed4e37"
+checksum = "8925762ce1081661b85db6f44b95f2bcbb4f04335245118dded2e9f335fa6c88"
 dependencies = [
  "fs2",
  "tempfile",
@@ -167,9 +167,9 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "rhusky"
-version = "2.0.20"
+version = "2.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d31c3cda36b0197edc008a15a245b140d0d96300e273c2f69029dd64eeb34f6"
+checksum = "947a27b5865a255f2eda5b24f03acf9d8876280237104c572bd931db12e1bfa5"
 dependencies = [
  "async-fs-io",
  "tokio",
