@@ -1,0 +1,5 @@
+@prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
+
+# Module "Async and streaming", described in https://github.com/legra-ai/.github/blob/main/.grapharch/families.ttl
+<https://github.com/legra-ai/winnow-tokio> a artgov:Repository ;
+    artgov:inModule <urn:uuid:349acf1a-b079-4f0a-a823-fc4e40071f32> .
